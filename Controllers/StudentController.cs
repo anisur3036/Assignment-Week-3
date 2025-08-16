@@ -19,11 +19,15 @@ namespace StudentMgmtSystem.Controllers
         {
             ViewBag.SearchName = searchName;
 
-            IQueryable<Student> query = _context.Students.Where(s => s.Age > 18);
+            var query = from s in _context.Students
+                        where s.Age > 18
+                        select s;
 
             if (!string.IsNullOrEmpty(searchName))
             {
-                query = query.Where(p => p.FristName.Contains(searchName) || p.LastName.Contains(searchName));
+                query = from s in query
+                        where s.FristName.Contains(searchName) || s.LastName.Contains(searchName)
+                        select s;
             }
 
             int studentCount = query.Count();
